@@ -1,0 +1,550 @@
+/* ===================================
+   OC Showcase - Global Styles
+   绿色森系调 (Forest Green Theme)
+   =================================== */
+
+/* CSS Variables */
+:root {
+    /* Colors - 森系绿色调色板 */
+    --primary: #4a7c59;          /* 森林绿 */
+    --primary-dark: #355e3b;     /* 深森林绿 */
+    --primary-light: #8fb996;    /* 浅苔藓绿 */
+    --secondary: #c4a484;        /* 木质棕 */
+    --accent: #a8c66c;           /* 嫩芽绿 */
+    --warning: #e9c46a;          /* 阳光黄 */
+    --danger: #bc4749;           /* 浆果红 */
+    --success: #6a994e;          /* 草地绿 */
+
+    /* Background colors */
+    --bg-dark: #3d2b1f;          /* 深咖背景 */
+    --bg-card: #faf6ed;          /* 米白卡片 */
+    --bg-light: #f0e6d2;         /* 米色背景 */
+    --bg-white: #fbf5e9;         /* 暖米白 */
+    --bg-cream: #e8dcc0;         /* 奶油色 */
+    --bg-nav: #c9a883;           /* 浅咖色导航 */
+
+    /* Text colors */
+    --text-primary: #3a2e1f;     /* 深咖墨 */
+    --text-secondary: #6b5b45;   /* 灰咖 */
+    --text-light: #9a8a72;       /* 浅灰咖 */
+    --text-white: #ffffff;
+
+    /* Gradients - 森系渐变 */
+    --gradient-primary: linear-gradient(135deg, #4a7c59 0%, #8fb996 100%);
+    --gradient-secondary: linear-gradient(135deg, #c4a484 0%, #a68a70 100%);
+    --gradient-accent: linear-gradient(135deg, #a8c66c 0%, #6a994e 100%);
+    --gradient-hero: linear-gradient(135deg, #1a2e1f 0%, #2c4a32 40%, #3d5a3e 70%, #4a6b4d 100%);
+    --gradient-card: linear-gradient(135deg, rgba(74,124,89,0.08) 0%, rgba(143,185,150,0.04) 100%);
+
+    /* Shadows - 柔和自然 */
+    --shadow-sm: 0 2px 6px rgba(45,58,46,0.08);
+    --shadow-md: 0 4px 14px rgba(45,58,46,0.12);
+    --shadow-lg: 0 10px 28px rgba(45,58,46,0.18);
+    --shadow-xl: 0 18px 48px rgba(45,58,46,0.25);
+    --shadow-glow: 0 0 24px rgba(74,124,89,0.35);
+
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* Layout */
+    --max-width: 1280px;
+    --nav-height: 70px;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', 'Hiragino Sans', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg-light);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    /* 细微的咖米色纹理背景 */
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(201,168,131,0.18) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(122,90,60,0.10) 0%, transparent 40%);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--primary);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Container */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ===================================
+   Navbar
+   =================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    background: rgba(201, 168, 131, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(61, 43, 31, 0.18);
+    transition: all var(--transition-base);
+    box-shadow: 0 2px 12px rgba(61, 43, 31, 0.08);
+}
+
+.nav-container {
+    max-width: var(--max-width);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+    animation: leafSway 4s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes leafSway {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-link {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--bg-white);
+    background: rgba(61, 43, 31, 0.22);
+}
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.nav-toggle span {
+    width: 24px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: all var(--transition-fast);
+}
+
+/* ===================================
+   Buttons
+   =================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: var(--radius-full);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-align: center;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(74,124,89,0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(74,124,89,0.5);
+    color: white;
+}
+
+.btn-secondary {
+    background: rgba(255,253,247,0.15);
+    color: white;
+    border: 1px solid rgba(143,185,150,0.4);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+    background: rgba(143,185,150,0.25);
+    color: white;
+}
+
+.btn-download {
+    background: var(--gradient-accent);
+    color: white;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(106,153,78,0.35);
+}
+
+.btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(106,153,78,0.45);
+    color: white;
+}
+
+.btn-back {
+    background: rgba(74,124,89,0.1);
+    color: var(--primary);
+    border: 1px solid rgba(74,124,89,0.25);
+}
+
+.btn-back:hover {
+    background: rgba(74,124,89,0.15);
+    color: var(--primary-dark);
+}
+
+/* ===================================
+   Section Headers
+   =================================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--gradient-primary);
+    margin: 12px auto 0;
+    border-radius: var(--radius-full);
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+/* ===================================
+   Tags
+   =================================== */
+.detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(74,124,89,0.12);
+    color: var(--primary-dark);
+    padding: 4px 14px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(74,124,89,0.15);
+}
+
+/* ===================================
+   Footer
+   =================================== */
+footer {
+    background: var(--bg-dark);
+    color: rgba(255,255,255,0.78);
+    padding: 60px 0 20px;
+    margin-top: 80px;
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #c9a883 0%, #a87a4e 100%);
+}
+
+.footer-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-title {
+    color: #f0e6d2;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.footer-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.footer-heading {
+    color: #f0e6d2;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-link {
+    font-size: 0.9rem;
+    color: rgba(240,230,210,0.7);
+    transition: color var(--transition-fast);
+}
+
+.footer-link:hover {
+    color: #e8c690;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(201,168,131,0.2);
+    font-size: 0.85rem;
+}
+
+.heart {
+    color: #e88a8a;
+}
+
+/* ===================================
+   Not Found
+   =================================== */
+.not-found {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: var(--nav-height);
+}
+
+.not-found h1 {
+    font-size: 5rem;
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+/* ===================================
+   Responsive
+   =================================== */
+@media (max-width: 968px) {
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ===================================
+   Voicebank Section - UTAU 声库下载
+   咖米色森系卡片风格
+   =================================== */
+.voicebank-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-light) 100%);
+}
+
+.voicebank-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    margin-top: 16px;
+}
+
+.voicebank-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(201, 168, 131, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.voicebank-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-accent);
+}
+
+.voicebank-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(106, 153, 78, 0.4);
+}
+
+.voicebank-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    line-height: 1;
+}
+
+.voicebank-info {
+    flex: 1;
+    margin-bottom: 24px;
+}
+
+.voicebank-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.voicebank-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.voicebank-meta {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: var(--primary-dark);
+    background: rgba(106, 153, 78, 0.12);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+}
+
+.voicebank-actions {
+    width: 100%;
+}
+
+.voicebank-actions .btn-download {
+    width: 100%;
+    text-align: center;
+    padding: 12px 24px;
+    font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+    .voicebank-grid {
+        grid-template-columns: 1fr;
+    }
+}
